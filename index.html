@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090607">
+<title>Para Tatiana, con amor ❤️</title>
+<style>
+:root{--bg:#090607;--panel:#160d11;--wine:#741f35;--rose:#e9a6b5;--pink:#f5cbd4;--white:#fff5f6;--muted:#c9aeb5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 5%,#3a101d 0,transparent 35%),radial-gradient(ellipse at 90% 85%,#29101a 0,transparent 35%),var(--bg);color:var(--white);font-family:Georgia,'Times New Roman',serif}
+main{max-width:1050px;margin:auto;padding:28px 18px 70px}.hero{text-align:center;padding:64px 18px 45px;border:1px solid #6d3543;border-radius:26px;background:linear-gradient(145deg,#160b10dd,#090607ee);position:relative;overflow:hidden}
+.eyebrow{letter-spacing:.25em;text-transform:uppercase;color:var(--rose);font:12px Arial,sans-serif}.hero h1{font-size:clamp(38px,8vw,72px);font-style:italic;font-weight:400;color:var(--pink);margin:18px 0}.hero p{max-width:660px;margin:12px auto;line-height:1.65;font-size:18px}.signature{font-style:italic;color:var(--rose);font-size:25px;margin-top:24px}
+button{border:1px solid var(--rose);background:transparent;color:var(--pink);padding:12px 19px;border-radius:30px;font:14px Arial;cursor:pointer}button:hover{background:#7a2c43;color:white}.primary{background:#7a2c43;color:white;margin-top:22px}
+h2{text-align:center;font-size:34px;font-weight:400;font-style:italic;color:var(--pink);margin:48px 0 8px}.sub{text-align:center;color:var(--muted);margin:0 0 25px}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:9px}.weekday{text-align:center;color:var(--rose);font:11px Arial;letter-spacing:.1em;padding:8px 0}.day{min-height:110px;border:1px solid #59303b;border-radius:13px;background:#120b0f;padding:10px 6px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px}.day .num{font:12px Arial;color:#cdb6bc;align-self:flex-start;margin-left:5px}.day .emoji{font-size:24px}.day strong{font-size:13px;font-weight:400;line-height:1.25}.day.locked{opacity:.55}.day.ready{background:linear-gradient(145deg,#eeb2c0,#c86d86);color:#260d15;border-color:#f5cbd4;box-shadow:0 0 18px #d66b8738}.day.ready .num{color:#4b1826}.day.empty{visibility:hidden}.day button{padding:0;border:0;color:inherit;font:inherit;background:none}
+.note{text-align:center;color:var(--muted);font:13px Arial;margin:20px auto;max-width:680px;line-height:1.6}.footer{margin-top:48px;padding:30px;text-align:center;border-top:1px solid #522a35;color:var(--muted);line-height:1.6}.footer b{color:var(--pink)}
+.modal{display:none;position:fixed;inset:0;background:#000c;z-index:5;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.modalbox{max-width:520px;width:100%;background:linear-gradient(145deg,#241018,#10090d);border:1px solid var(--rose);border-radius:22px;padding:28px;text-align:center;box-shadow:0 20px 70px #000}.modalbox .big{font-size:48px}.modalbox h3{font-size:32px;font-style:italic;font-weight:400;color:var(--pink);margin:12px}.modalbox p{line-height:1.7;color:#f5dfe4}.close{margin-top:14px}
+@media(max-width:600px){main{padding:14px 10px 40px}.hero{padding:46px 16px 35px}.calendar{gap:5px}.day{min-height:84px;padding:6px 2px;border-radius:9px}.day .emoji{font-size:19px}.day strong{font:11px Arial;line-height:1.2}.weekday{font-size:9px}.day .num{font-size:10px;margin-left:2px}}
+</style></head>
+<body><main>
+<section class="hero">
+<div class="eyebrow">Diciembre · 2026 · Para ti</div>
+<h1>Para ti, mi amor.</h1>
+<p><em>25 años, mil motivos para sonreír.</em></p>
+<p>He preparado algo especial para ti. Ocho pequeños regalos, ocho planes y muchas ganas de seguir creando recuerdos contigo. Algunos son para mimarte, otros para sorprenderte y otros para vivir aventuras juntos. Tú solo tienes que elegir el día; de hacer que sea inolvidable, me encargo yo.</p>
+<div class="signature">Con todo mi amor, Rodrigo. ♡</div>
+<button class="primary" onclick="document.querySelector('#calendario').scrollIntoView({behavior:'smooth'})">Descubrir nuestro calendario ↓</button>
+</section>
+<h2 id="calendario">Nuestro calendario ♡</h2><p class="sub">Cada fecha guarda una pequeña sorpresa...</p>
+<div class="calendar" id="calendar"></div>
+<p class="note" id="status">Los vales se irán desbloqueando en su día, según la fecha de tu dispositivo.</p>
+<section class="footer"><p>Ocho pequeños regalos, ocho oportunidades para compartir experiencias y recuerdos.</p><p><b>Tú solo tienes que elegir el vale, porque de cumplirlo me encargo yo.</b></p><p>Feliz cumpleaños, princesa. Que nunca nos falten motivos para seguir creando recuerdos juntos. ❤️</p><div class="signature">Con amor, Rodrigo</div></section>
+</main>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="modalbox"><div class="big" id="mEmoji"></div><h3 id="mTitle"></h3><p id="mText"></p><button class="close" onclick="closeModal()">Cerrar ♡</button></div></div>
+<script>
+const gifts=[
+{d:4,e:"🎬",t:"Peli y mantita",p:"Una noche de sofá, película, mantita, abrazos, besitos y cero preocupaciones. Aunque seguramente prestemos más atención a nosotros que a la película. ❤️"},
+{d:7,e:"💄",t:"Un maquillaje de Rare Beauty",p:"Hoy eliges ese producto de Rare Beauty que tanto te gusta o te apetece probar. ¡Invito yo, amor!"},
+{d:11,e:"💕",t:"Hoy tú eliges",p:"Tú decides qué hacemos, dónde vamos y qué comemos. Mi plan favorito es disfrutar del día contigo."},
+{d:14,e:"🎄",t:"Luces de Navidad",p:"Una cita navideña para pasear de la mano, descubrir las luces, hacer fotos y disfrutar juntos de la magia de estas fechas."},
+{d:18,e:"🇵🇪",t:"Restaurante peruano",p:"Tú eliges el restaurante y yo invito. Vamos a disfrutar de esos sabores que tanto te gustan. ¡Buen provecho, amor!"},
+{d:21,e:"🎅",t:"Pijamas navideños a juego",p:"Nos vamos a Primark a elegir los pijamas navideños perfectos. Vamos a tener nuestro propio uniforme de pareja."},
+{d:25,e:"🧗",t:"Una sesión de escalada",p:"Quiero compartir contigo una de tus pasiones. Un día de retos, risas y nuevos intentos; yo estaré ahí animándote."},
+{d:28,e:"✈️",t:"Escapada romántica",p:"Prepara la maleta, que nos vamos a descubrir un destino fuera de España. El lugar será una sorpresa; la mejor parte será vivirlo contigo."}
+];
+const startOffset=2; // diciembre 2026 empieza martes
+const today=new Date();
+const isDecember2026=today.getFullYear()===2026&&today.getMonth()===11;
+const currentDay=isDecember2026?today.getDate():0;
+const cal=document.getElementById('calendar');
+["LUN","MAR","MIÉ","JUE","VIE","SÁB","DOM"].forEach(x=>{let el=document.createElement('div');el.className='weekday';el.textContent=x;cal.append(el)});
+for(let i=0;i<startOffset;i++){let el=document.createElement('div');el.className='day empty';cal.append(el)}
+for(let d=1;d<=31;d++){
+ let g=gifts.find(x=>x.d===d), unlocked=currentDay>=d;
+ let el=document.createElement('div');el.className='day '+(g?(unlocked?'ready':'locked'):'');
+ let num=document.createElement('div');num.className='num';num.textContent=d;el.append(num);
+ if(g){let em=document.createElement('div');em.className='emoji';em.textContent=unlocked?g.e:'🔒';el.append(em);let title=document.createElement('strong');title.textContent=unlocked?g.t:'Una sorpresa';el.append(title);
+ el.addEventListener('click',()=>{if(!unlocked){document.getElementById('status').textContent='Esta sorpresa todavía está guardada. ¡Un poquito de paciencia! ❤️';return}openGift(g)});
+ }else{let sp=document.createElement('div');sp.className='emoji';sp.textContent='✦';el.append(sp)}
+ cal.append(el);
+}
+function openGift(g){document.getElementById('mEmoji').textContent=g.e;document.getElementById('mTitle').textContent=g.t;document.getElementById('mText').textContent=g.p;document.getElementById('modal').classList.add('show')}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+</script></body></html>
