@@ -27,7 +27,7 @@ h2{text-align:center;font-size:34px;font-weight:400;font-style:italic;color:var(
 </section>
 <h2 id="calendario">Nuestro calendario ♡</h2><p class="sub">Cada fecha guarda una pequeña sorpresa...</p>
 <div class="calendar" id="calendar"></div>
-<p class="note" id="status">Los vales se irán desbloqueando en su día, según la fecha de tu dispositivo.</p>
+<p class="note" id="status">Las sorpresas se abrirán en su fecha: los lunes y viernes de diciembre.</p> 
 <section class="footer"><p>Ocho pequeños regalos, ocho oportunidades para compartir experiencias y recuerdos.</p><p><b>Tú solo tienes que elegir el vale, porque de cumplirlo me encargo yo.</b></p><p>Feliz cumpleaños, princesa. Que nunca nos falten motivos para seguir creando recuerdos juntos. ❤️</p><div class="signature">Con amor, Rodrigo</div></section>
 </main>
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="modalbox"><div class="big" id="mEmoji"></div><h3 id="mTitle"></h3><p id="mText"></p><button class="close" onclick="closeModal()">Cerrar ♡</button></div></div>
@@ -42,7 +42,7 @@ const gifts=[
 {d:25,e:"🧗",t:"Una sesión de escalada",p:"Quiero compartir contigo una de tus pasiones. Un día de retos, risas y nuevos intentos; yo estaré ahí animándote."},
 {d:28,e:"✈️",t:"Escapada romántica",p:"Prepara la maleta, que nos vamos a descubrir un destino fuera de España. El lugar será una sorpresa; la mejor parte será vivirlo contigo."}
 ];
-const startOffset=2; // diciembre 2026 empieza martes
+const startOffset=1; // diciembre 2026 empieza martes
 const today=new Date();
 const isDecember2026=today.getFullYear()===2026&&today.getMonth()===11;
 const currentDay=isDecember2026?today.getDate():0;
